@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X Bookmark Memory OAuth Setup</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.45;
+      }
+
+      body {
+        margin: 0;
+        background: #f6f7f8;
+        color: #111418;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 42px 24px 64px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(32px, 6vw, 56px);
+        letter-spacing: 0;
+        line-height: 1.03;
+      }
+
+      h2 {
+        margin: 34px 0 12px;
+        font-size: 24px;
+      }
+
+      p {
+        margin: 0 0 14px;
+        font-size: 17px;
+      }
+
+      .lede {
+        max-width: 760px;
+        color: #3b4450;
+        font-size: 19px;
+      }
+
+      .panel {
+        margin-top: 24px;
+        padding: 22px;
+        border: 1px solid #d8dde3;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .warning {
+        border-color: #e5b654;
+        background: #fff8e6;
+      }
+
+      ol {
+        margin: 0;
+        padding-left: 24px;
+      }
+
+      li {
+        margin: 14px 0;
+        font-size: 17px;
+      }
+
+      code,
+      .copy-value {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      .copy-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 10px 0 4px;
+      }
+
+      .copy-value {
+        padding: 10px 12px;
+        border: 1px solid #cdd5df;
+        border-radius: 8px;
+        background: #f9fafb;
+        font-size: 15px;
+      }
+
+      button,
+      a.button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 8px;
+        background: #111418;
+        color: #fff;
+        text-decoration: none;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .secondary {
+        background: #e8edf2;
+        color: #111418;
+      }
+
+      .bad {
+        color: #8a4a00;
+        font-weight: 700;
+      }
+
+      .good {
+        color: #0f6b3f;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Get the right X Client ID</h1>
+      <p class="lede">
+        X shows several credentials that look similar. For x-bookmark-memory, you need the value
+        labeled <strong>OAuth 2.0 Client ID</strong>.
+      </p>
+
+      <div class="panel warning">
+        <p class="bad">Do not paste these into the setup wizard:</p>
+        <p>Consumer Key, API Key, Secret Key, API Secret, Bearer Token, Access Token, Access Token Secret.</p>
+      </div>
+
+      <div class="panel">
+        <a class="button" href="https://developer.x.com/en/portal/projects-and-apps">Open X developer portal</a>
+      </div>
+
+      <h2>Steps in the X console</h2>
+      <ol>
+        <li>Create or select a Project and App.</li>
+        <li>
+          If X shows “Application Created Successfully” with Consumer Key, Secret Key, and Bearer
+          Token, save/rotate them as needed, then close that modal. Those are not the value this
+          setup needs.
+        </li>
+        <li>Open the app’s <strong>Settings</strong> tab, not “Keys and tokens.”</li>
+        <li>Find <strong>User authentication settings</strong> or <strong>Authentication settings</strong>.</li>
+        <li>Select <strong>Read</strong> permissions.</li>
+        <li>Select <strong>Native App</strong> / <strong>Public client</strong>.</li>
+        <li>
+          Paste this callback URI:
+          <div class="copy-row">
+            <span class="copy-value" id="callback">http://127.0.0.1:8765/callback</span>
+            <button type="button" onclick="copyText('callback')">Copy</button>
+          </div>
+        </li>
+        <li>
+          If X asks for a Website URL, use your repo/homepage URL. This placeholder is fine for
+          local setup:
+          <div class="copy-row">
+            <span class="copy-value" id="website">https://github.com/your-name/x-bookmark-memory</span>
+            <button type="button" onclick="copyText('website')">Copy</button>
+          </div>
+        </li>
+        <li>Click <strong>Save Changes</strong>.</li>
+        <li>
+          X should show a modal named “Did you save your OAuth 2.0 Client Secret?” Copy
+          <strong class="good">Client ID</strong>. That is the value to paste into Terminal.
+        </li>
+      </ol>
+
+      <div class="panel">
+        <p>
+          If you are already past setup, go back to the app’s Keys and tokens page and look for
+          <strong>OAuth 2.0 Client ID and Client Secret</strong>.
+        </p>
+      </div>
+    </main>
+
+    <script>
+      async function copyText(id) {
+        const text = document.getElementById(id).textContent.trim();
+        await navigator.clipboard.writeText(text);
+      }
+    </script>
+  </body>
+</html>

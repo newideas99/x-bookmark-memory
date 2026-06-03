@@ -1,0 +1,4 @@
+interface:
+  display_name: "X Bookmark Memory"
+  short_description: "Search and sync saved X bookmarks locally."
+  default_prompt: "Use $x-bookmark-memory to search my saved X bookmarks about product ideas from the last month."

@@ -1,0 +1,9 @@
+[mcp_servers.x-bookmark-memory]
+command = "uv"
+args = [
+  "--directory",
+  "/absolute/path/to/x-bookmark-memory",
+  "run",
+  "x-bookmark-memory",
+  "mcp",
+]
